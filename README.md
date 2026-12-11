@@ -2,6 +2,8 @@
 
 `HapticlabsPlayer` is a Kotlin class for Android that provides a high-level API for playing haptic and audio effects from Hapticlabs, including [`.hac`](https://docs.hapticlabs.io/mobile/hacfiles/), [`.hla`](https://docs.hapticlabs.io/mobile/hlafiles/), as well as [`.ogg`](https://docs.hapticlabs.io/mobile/oggfiles/) files. It automatically selects the best available haptic playback method based on the device's capabilities and manages resource preloading and unloading for low-latency playback.
 
+> **Starting a new project?** Play `.ahap` files with [`ahapplayer`](https://github.com/HapticlabsIO/android-ahapplayer): Hapticlabs Studio exports them, and the same file plays on iOS. For Android's own vibration XML files, there is [`xmlplayer`](https://github.com/HapticlabsIO/android-xmlplayer). `HapticlabsPlayer` keeps playing the `.hac`, `.hla` and `.ogg` files of existing apps.
+
 ## Library Installation
 
 To use this library in your project, add it to your app level `build.gradle`'s `dependencies`:
@@ -222,7 +224,7 @@ Describes the haptic capabilities of the current device, including support for o
 
 - Always call `unload` or `unloadAll` to release resources when they are no longer needed.
 - Use `preload` and `preloadOGG` to minimize playback latency for time-critical applications.
-- The legacy directory-based approach is deprecated; prefer `.hac` files for new projects.
+- The legacy directory-based approach is deprecated: use `.hac` files in its place, or for new projects `.ahap` files with [`ahapplayer`](https://github.com/HapticlabsIO/android-ahapplayer).
 - Playback methods automatically select the best available haptic effect based on device capabilities.
 
 ## Core library
